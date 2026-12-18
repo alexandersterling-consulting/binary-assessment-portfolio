@@ -1,0 +1,150 @@
+{
+  "report": "Annotated Static Analysis Demonstration - Three MSVC Initializer Functions (Sample)",
+  "engagement_type": "demonstration of evidence-linked static analysis",
+  "prepared_by": "Alexander Sterling",
+  "date": "2026-11-29",
+  "revised": "2026-12-01",
+  "revision_note": "revised after evidence-integrity audit",
+  "disclaimer": "Self-directed demonstration. No client data. Target is open-source / analyst-owned.",
+  "target_note": "Ghidra's own decompile.exe, distributed under the Apache License 2.0 with its source public, chosen for legal clarity and reproducibility.",
+  "identity": {
+    "file": "…/Ghidra/…/decompile.exe",
+    "sha256": "fddb1ad04e88917b7282e887054d30016bc3659894ec5006258c65eca09c6799",
+    "format": "PE32+",
+    "architecture": "x86-64",
+    "machine": "0x8664",
+    "compile_timestamp": "2026-10-16T12:30:53Z",
+    "image_base": "0x140000000",
+    "pe_sections_count": 5,
+    "pe_sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".pdata",
+      ".reloc"
+    ],
+    "ghidra_segments_count": 7,
+    "ghidra_segments_detail": "Headers (1,024 B) + the 5 PE sections + tdb overlay (6,224 B at 0xff00000000)",
+    "imported_dlls": 1,
+    "imported_functions": 89,
+    "procedures": 6477,
+    "strings": 2773
+  },
+  "audit_note": "2026-12-01: an earlier version of this report labelled the 7 Ghidra segments as Sections. The PE file itself has 5 sections; Ghidra additionally creates a Headers segment and a tdb overlay segment. The two counts describe different views of the same file and are now stated separately. The 6,477 / 2,773 figures were re-verified this session against a live Ghidra 12.2 session bound to the hash above.",
+  "functions": [
+    {
+      "name": "FUN_140001000",
+      "address": "0x140001000",
+      "target_global": "DAT_1402640a8",
+      "immediate": "0x61",
+      "decoded": "a",
+      "length_field": 1,
+      "capacity_field": 15,
+      "pseudocode_file": "pseudocode-FUN_140001000.json"
+    },
+    {
+      "name": "FUN_1400010c0",
+      "address": "0x1400010c0",
+      "target_global": "DAT_140263fe0",
+      "immediate": "0x62",
+      "decoded": "b",
+      "length_field": 1,
+      "capacity_field": 15,
+      "pseudocode_file": "pseudocode-FUN_1400010c0.json"
+    },
+    {
+      "name": "FUN_140001180",
+      "address": "0x140001180",
+      "target_global": "DAT_140263fb8",
+      "immediate": "0x6874676e656c",
+      "decoded": "length",
+      "length_field": 6,
+      "capacity_field": 15,
+      "pseudocode_file": "pseudocode-FUN_140001180.json"
+    }
+  ],
+  "tooling": {
+    "engine": "Ghidra 12.2 (REA provider)",
+    "analyzers": "default analyzers",
+    "loader": "PE loader auto-detected from headers"
+  },
+  "timings": {
+    "cold_import": "~307 s (prior session, approximate)",
+    "warm_overview_ms": 1372,
+    "warm_per_function_decompile_s": "8.0-8.8 s after the first call (115.8 s)"
+  },
+  "provenance_rules": [
+    "Every statement names the function and address it came from.",
+    "Findings from different functions are never merged into one object description.",
+    "The MSVC layout reading is labelled INFERRED - this binary is stripped, so no symbols confirm the struct; the basis is known MSVC x64 conventions.",
+    "Any figure that cannot be reproduced from the raw files is deleted, not restated."
+  ],
+  "provenance_resolution": [
+    {
+      "claim": "local_38[0] = 0x61, _Mysize = 1, canary at [4]",
+      "comes_from": "FUN_140001000",
+      "address": "0x140001000"
+    },
+    {
+      "claim": "0x6874676e656c = length, _Mysize = 6, canary at [4]",
+      "comes_from": "FUN_140001180",
+      "address": "0x140001180"
+    }
+  ],
+  "demonstrates": [
+    {
+      "item": "Full decompiler analysis (Ghidra 12.2) on a real PE",
+      "evidence": "6,477 procedures, 2,773 strings, 7 segments - live session bound to the hash above"
+    },
+    {
+      "item": "Recognising compiled-language idioms",
+      "evidence": "MSVC small-string layout identified field-by-field, labelled INFERRED"
+    },
+    {
+      "item": "Recovering literal data from immediates",
+      "evidence": "0x6874676e656c -> length, cross-checked against the length field = 6"
+    },
+    {
+      "item": "Distinguishing toolchain boilerplate from logic",
+      "evidence": "/GS canary, _invoke_watson, atexit identified as compiler artifacts"
+    },
+    {
+      "item": "Evidence-linked, annotated output",
+      "evidence": "every statement carries address + OBSERVED/INFERRED/UNCERTAIN"
+    }
+  ],
+  "does_not_demonstrate": [
+    {
+      "item": "A maintainable reconstruction",
+      "why": "none was written for this sample"
+    },
+    {
+      "item": "A working rebuild",
+      "why": "nothing was recompiled"
+    },
+    {
+      "item": "Differential behavioural testing",
+      "why": "no test corpus was run"
+    },
+    {
+      "item": "Recovery of original source",
+      "why": "decompilers do not return the author's source"
+    }
+  ],
+  "limitations": [
+    "Decompiled output is pseudocode, not the author's original source. Variable names are synthetic (local_38, FUN_140001000) unless symbols survived (they did not).",
+    "The canary slot, _invoke_watson and atexit paths are compiler-generated; documented as toolchain artifacts, not business logic.",
+    "Recovery is static only - the binary was not executed.",
+    "Behaviour of dynamically generated or unpacked-at-runtime code is outside this scope.",
+    "Structure-layout readings are INFERRED from toolchain knowledge, not from symbols."
+  ],
+  "evidence_bundle": {
+    "manifest": "deep-dive/evidence/05-decompile-exe/manifest.json",
+    "pseudocode": [
+      "deep-dive/evidence/05-decompile-exe/pseudocode-FUN_140001000.json",
+      "deep-dive/evidence/05-decompile-exe/pseudocode-FUN_1400010c0.json",
+      "deep-dive/evidence/05-decompile-exe/pseudocode-FUN_140001180.json"
+    ],
+    "analysis_log": "deep-dive/evidence/05-decompile-exe/analysis-log.md"
+  }
+}

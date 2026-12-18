@@ -1,0 +1,24 @@
+{
+  "function": "FUN_1400010c0",
+  "address": "0x1400010c0",
+  "target_global": "DAT_140263fe0",
+  "source": "Reproduced verbatim from the Ghidra 12.2 decompiler output in the report (section 5.2).",
+  "pseudocode": "/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */\nvoid FUN_1400010c0(void)\n{\n  undefined1 auStackY_68 [32];\n  longlong local_38 [7];\n \n  local_38[4] = DAT_140258040 ^ (ulonglong)auStackY_68;\n  local_38[1] = 0;\n  local_38[2] = 1;\n  local_38[3] = 0xf;\n  local_38[0] = 0x62;\n  FUN_140071430(&DAT_140263fe0,local_38);\n  if (0xf < (ulonglong)local_38[3]) {\n    if (0xfff < local_38[3] + 1U) {\n      if (0x1f < (local_38[0] - *(longlong *)(local_38[0] + -8)) - 8U) {\n                    /* WARNING: Subroutine does not return */\n        _invoke_watson((wchar_t *)0x0,(wchar_t *)0x0,(wchar_t *)0x0,0,0);\n      }\n    }\n    thunk_FUN_1401cc638();\n  }\n  atexit((_func_5014 *)&LAB_1401f0820);\n  return;\n}",
+  "annotations": [
+    {
+      "statement": "local_38[0] = 0x62",
+      "value": "0x62 = ASCII 'b'",
+      "label": "OBSERVED (decompiler output) + INFERRED (ASCII decoding)"
+    },
+    {
+      "statement": "target global",
+      "value": "DAT_140263fe0, not DAT_1402640a8",
+      "label": "OBSERVED"
+    },
+    {
+      "statement": "shape",
+      "value": "identical to FUN_140001000 with these two differences; confirms distinct global objects built by a compiler-generated initializer sequence",
+      "label": "INFERRED from the two observations"
+    }
+  ]
+}

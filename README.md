@@ -67,6 +67,19 @@ Licence       MIT (Simon Tatham, Copyright 1997-2026)
 
 ---
 
+### Deep-Dive Demonstrations
+
+Two further reports go beyond the format samples above and show the analysis pipeline at depth. Each ships with its own evidence bundle.
+
+| Report | Subject | Focus |
+|---|---|---|
+| [Annotated Static Analysis Demonstration - craft-anything-cli.exe](deep-dive/craft-anything-cli-reconnaissance-brief.pdf) | 38 MB Rust PE, 7 sections, 16 imported modules, 235 functions | Capability profiling by import group. The craft-anything demo proves Rust capability profiling by import group. |
+| [Annotated Static Analysis Demonstration - decompile.exe](deep-dive/decompile-exe-annotated-static-analysis.pdf) | Ghidra 12.2 decompile.exe, 6,477 procedures, 2,773 strings | Three MSVC initializer functions with raw decompiler pseudocode. The decompile.exe demo proves real Ghidra decompilation and MSVC std::string layout identification. |
+
+[Evidence bundle](deep-dive/evidence/) - manifests, PE parse, per-function pseudocode and analysis logs for both demonstrations.
+
+---
+
 ## Tech Stack
 
 | Category | Tooling |
@@ -111,8 +124,8 @@ A compiled binary does not contain its original source code. Decompilation produ
 
 | Channel | Detail |
 |---|---|
-| Email | [ADD EMAIL] |
-| Booking | [ADD SCHEDULING LINK] |
+| Email | alexandersterling.consulting@proton.me |
+| Booking | DM me on LinkedIn |
 | Response time | Within one business day |
 | Working hours | Asynchronous; written communication preferred |
 

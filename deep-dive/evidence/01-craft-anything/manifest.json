@@ -1,0 +1,113 @@
+{
+  "report": "Annotated Static Analysis Demonstration - Reconnaissance Brief (Sample)",
+  "report_type": "Demonstration of a Binary Triage & Feasibility Brief",
+  "prepared_by": "Alexander Sterling",
+  "date": "2026-11-29",
+  "revised": "2026-12-01",
+  "revision_note": "revised after evidence-integrity audit",
+  "disclaimer": "Self-directed demonstration. No client data. Target is open-source / analyst-owned.",
+  "identity": {
+    "file_name": "craft-anything-cli.exe",
+    "sha256": "21e01ccd80e3cc3024101dd1f9df56180cdf269868f6024373763845a1b2e086",
+    "size_bytes": 39992704,
+    "size_mib": 38.14,
+    "container": "PE32+ (64-bit)",
+    "architecture": "AMD64 / x86-64",
+    "machine": "0x8664",
+    "compile_timestamp": "2026-11-12T01:30:52Z",
+    "image_base": "0x140000000",
+    "section_count": 7,
+    "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".pdata",
+      ".fptable",
+      ".rsrc",
+      ".reloc"
+    ]
+  },
+  "protection": {
+    "whole_file_entropy_shannon": 6.3819,
+    "entropy_heuristic_threshold": 7.2,
+    "import_table": "complete and readable",
+    "section_layout": "standard MSVC/Rust layout",
+    "commercial_protectors_detected": "none in outer layer (Themida, VMProtect, Enigma)",
+    "verdict": "outer layer is not packed (INFERRED)"
+  },
+  "capability_profile": {
+    "imported_modules": 16,
+    "imported_functions": 235,
+    "groups": [
+      {
+        "capability": "Networking / HTTP",
+        "modules": [
+          "ws2_32.dll (20 fn)"
+        ],
+        "evidence": "Winsock sockets -> outbound HTTP(S) client"
+      },
+      {
+        "capability": "TLS / crypto",
+        "modules": [
+          "bcrypt.dll",
+          "bcryptprimitives.dll",
+          "crypt32.dll (11 fn)"
+        ],
+        "evidence": "Certificate handling + symmetric crypto"
+      },
+      {
+        "capability": "GUI / desktop",
+        "modules": [
+          "user32.dll (15)",
+          "gdi32.dll (9)",
+          "dwmapi.dll (2)"
+        ],
+        "evidence": "Window creation, drawing, desktop compositing"
+      },
+      {
+        "capability": "Process / memory",
+        "modules": [
+          "kernel32.dll (151)",
+          "psapi.dll (2)",
+          "ntdll.dll (5)"
+        ],
+        "evidence": "Process control, memory inspection"
+      },
+      {
+        "capability": "Shell / system integration",
+        "modules": [
+          "shell32.dll",
+          "advapi32.dll",
+          "combase.dll"
+        ],
+        "evidence": "Shell APIs, registry/security, COM"
+      },
+      {
+        "capability": "Version / metadata",
+        "modules": [
+          "version.dll (3)"
+        ],
+        "evidence": "Reads version resources"
+      }
+    ]
+  },
+  "exports": "none - no export directory (standalone application)",
+  "symbols": "stripped",
+  "toolchain": "Rust (MSVC target)",
+  "tooling": {
+    "pe_parser": "independent Python header/import/entropy parser",
+    "static_analysis": "REA static analysis (Ghidra 12.2 provider)"
+  },
+  "evidence_bundle": {
+    "manifest": "deep-dive/evidence/01-craft-anything/manifest.json",
+    "pe_parse": "deep-dive/evidence/01-craft-anything/pe-parse.json",
+    "analysis_log": "deep-dive/evidence/01-craft-anything/analysis-log.md"
+  },
+  "limitations": [
+    "This is static analysis only. The binary was never executed.",
+    "No symbol table was present; no function-level decompilation was performed for this brief.",
+    "Import presence indicates linkage, not that a code path is reachable at runtime.",
+    "Findings describe the outer layer only; dynamically loaded or generated code is not covered.",
+    "Decompiled or reconstructed output elsewhere in this kit is pseudocode/new work, never the author's original source."
+  ]
+}

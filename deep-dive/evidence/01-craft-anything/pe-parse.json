@@ -1,0 +1,49 @@
+{
+  "source": "PE section table excerpt reproduced in the report (page 4), originally from raw/pe-parse.json",
+  "file_name": "craft-anything-cli.exe",
+  "sha256": "21e01ccd80e3cc3024101dd1f9df56180cdf269868f6024373763845a1b2e086",
+  "size_bytes": 39992704,
+  "machine": "0x8664",
+  "compile_timestamp": "2026-11-12T01:30:52Z",
+  "image_base": "0x140000000",
+  "section_count": 7,
+  "sections": [
+    {
+      "name": ".text",
+      "virtual_size": 31726096,
+      "raw_size": 31726592
+    },
+    {
+      "name": ".rdata",
+      "virtual_size": 7064320,
+      "raw_size": 7064576
+    },
+    {
+      "name": ".data",
+      "virtual_size": 12828,
+      "raw_size": 4096
+    },
+    {
+      "name": ".pdata",
+      "virtual_size": 1109748,
+      "raw_size": 1110016
+    },
+    {
+      "name": ".fptable",
+      "virtual_size": 256,
+      "raw_size": 512
+    },
+    {
+      "name": ".rsrc",
+      "virtual_size": 1184,
+      "raw_size": 1536
+    },
+    {
+      "name": ".reloc",
+      "virtual_size": 68384,
+      "raw_size": 68608
+    }
+  ],
+  "imported_modules": 16,
+  "imported_functions": 235
+}

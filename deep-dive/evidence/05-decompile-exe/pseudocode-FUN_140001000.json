@@ -1,0 +1,54 @@
+{
+  "function": "FUN_140001000",
+  "address": "0x140001000",
+  "target_global": "DAT_1402640a8",
+  "source": "Reproduced verbatim from the Ghidra 12.2 decompiler output in the report (section 5.1).",
+  "pseudocode": "/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */\nvoid FUN_140001000(void)\n{\n  undefined1 auStackY_68 [32];\n  longlong local_38 [7];\n \n  local_38[4] = DAT_140258040 ^ (ulonglong)auStackY_68;\n  local_38[1] = 0;\n  local_38[2] = 1;\n  local_38[3] = 0xf;\n  local_38[0] = 0x61;\n  FUN_140071430(&DAT_1402640a8,local_38);\n  if (0xf < (ulonglong)local_38[3]) {\n    if (0xfff < local_38[3] + 1U) {\n      if (0x1f < (local_38[0] - *(longlong *)(local_38[0] + -8)) - 8U) {\n                    /* WARNING: Subroutine does not return */\n        _invoke_watson((wchar_t *)0x0,(wchar_t *)0x0,(wchar_t *)0x0,0,0);\n      }\n    }\n    thunk_FUN_1401cc638();\n  }\n  atexit((_func_5014 *)&LAB_1401f0810);\n  return;\n}",
+  "annotations": [
+    {
+      "statement": "local_38[0] = 0x61",
+      "value": "0x61 = ASCII 'a'",
+      "label": "OBSERVED (decompiler output) + INFERRED (ASCII decoding)"
+    },
+    {
+      "statement": "local_38[2] = 1",
+      "value": "length field = 1",
+      "label": "OBSERVED"
+    },
+    {
+      "statement": "local_38[3] = 0xf",
+      "value": "capacity field = 15",
+      "label": "OBSERVED"
+    },
+    {
+      "statement": "local_38[1] = 0",
+      "value": "second buffer word zeroed",
+      "label": "OBSERVED"
+    },
+    {
+      "statement": "Slots [0]-[3]",
+      "value": "form one 32-byte std::string in MSVC small-string layout: buffer, buffer, _Mysize, _Myres",
+      "label": "INFERRED - layout taken from known MSVC x64 std::string conventions, not from symbols in this binary (stripped)"
+    },
+    {
+      "statement": "local_38[4] = DAT_140258040 ^ (ulonglong)auStackY_68",
+      "value": "a stack-canary-style value stored outside the four string slots",
+      "label": "OBSERVED (assignment) + INFERRED (/GS cookie identity - DAT_140258040 is consistent with the process canary base, but the global is not symbolically named)"
+    },
+    {
+      "statement": "FUN_140071430(&DAT_1402640a8, local_38)",
+      "value": "copies the built object into global DAT_1402640a8",
+      "label": "OBSERVED"
+    },
+    {
+      "statement": "atexit(...&LAB_1401f0810)",
+      "value": "registers a destructor at exit",
+      "label": "OBSERVED"
+    },
+    {
+      "statement": "_invoke_watson / thunk_FUN_1401cc638",
+      "value": "heap-free path taken only when capacity > 15 - not taken for a 1-char string",
+      "label": "OBSERVED (code present) + INFERRED (dead for this input)"
+    }
+  ]
+}
