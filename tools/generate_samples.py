@@ -433,6 +433,10 @@ def competitive_content():
         "technology actually built on, and do its public claims match its implementation? "
         "The subject was examined statically only. The claim recorded for verification is "
         "taken from the product's own embedded metadata and public description.", "body"))
+    c.append(P(
+        "Claims in this brief are taken from plink's own public description as a worked example; "
+        "in a real engagement, claims are pulled from the competitor's live marketing page and the "
+        "URL + date are cited.", "body"))
     c.append(callout(
         "BOTTOM LINE",
         "The product is a self-contained native Windows console client - a command-line "
@@ -449,7 +453,7 @@ def competitive_content():
         ["Runtime", DATA["machine"] + " native, " + DATA["pe_magic"]],
         ["Subsystem", DATA["subsystem"]],
         ["Managed code", "No - native code, no CLR metadata directory"],
-        ["Compiler era fingerprint", DATA["timestamp"] + " (PE header timestamp)"],
+        ["Build timestamp (PE header field)", DATA["timestamp"]],
         ["Sections", str(DATA["num_sections"])],
         ["Entry point RVA", DATA["entry_point"]],
         ["Packed / obfuscated", "No - max entropy " + str(DATA["max_section_entropy"])],

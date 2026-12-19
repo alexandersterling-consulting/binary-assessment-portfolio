@@ -1,4 +1,6 @@
-# Case Study 01 - Legacy Recovery
+# Worked Engagement Scenario 01 - Legacy Recovery
+
+> **Hypothetical scenario built to illustrate method and outcome. No real client data.**
 
 ## Dead vendor, locked database, no source code
 
@@ -6,7 +8,6 @@
 **Engagement type:** Legacy Binary Assessment
 **Duration:** 5 business days
 
-> **Engagement note:** this study is an anonymised composite written to illustrate the method, the evidence standard and the commercial outcome. Figures are representative of a typical engagement of this shape. No client identity, data or software appears here. The sample PDFs in `/samples` were produced from a real open-source binary and contain measured values only.
 
 ---
 

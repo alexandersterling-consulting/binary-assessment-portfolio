@@ -11,8 +11,6 @@
   "subsystem": "Windows Console",
   "image_base": "0x140000000",
   "entry_point": "0x861ac",
-  "characteristics": "0x22",
-  "dll_characteristics": "0x8160",
   "num_sections": 9,
   "sections": [
     {
@@ -279,18 +277,18 @@
   "strings_total": 6336,
   "strings_unique": 3889,
   "strings_sample_urls": [
-    "HTTP response %s",
-    "HTTP proxy authentication",
-    "HTTP proxy requested authentication which we do not have",
-    "HTTP response was absent or malformed",
-    "HTTP/%d.%d %n%d",
     ":http://crl.sectigo.com/SectigoPublicCodeSigningRootR46.crl0{",
     ":http://crt.sectigo.com/SectigoPublicCodeSigningRootR46.p7c0#",
     "http://ocsp.sectigo.com0",
     "https://sectigo.com/CPS0",
     "8http://crl.sectigo.com/SectigoPublicCodeSigningCAR36.crl0y",
     "8http://crt.sectigo.com/SectigoPublicCodeSigningCAR36.crt0#",
-    "?http://crl.usertrust.com/USERTrustRSACertificationAuthority.crl05"
+    "?http://crl.usertrust.com/USERTrustRSACertificationAuthority.crl05",
+    "http://ocsp.usertrust.com0",
+    ";http://crl.sectigo.com/SectigoPublicTimeStampingRootR46.crl0|",
+    ";http://crt.sectigo.com/SectigoPublicTimeStampingRootR46.p7c0#",
+    "https://sectigo.com/CPS0J",
+    "9http://crl.sectigo.com/SectigoPublicTimeStampingCAR41.crl0z"
   ],
   "strings_sample_dlls": [
     "ADVAPI32.dll",
@@ -362,34 +360,30 @@
   ],
   "markers": {
     "PuTTY": [
-      "PuTTY-UsfH",
-      "PuTTY-UsI",
       "       (\"host\" can also be a PuTTY saved session name)",
-      "PuTTY may stop supporting this private key format,"
+      "PuTTY may stop supporting this private key format,",
+      "Once the key is loaded into PuTTYgen, you can perform",
+      "PuTTY downstream no longer available"
     ],
     "MIT": [
       "  -no-antispoof   omit anti-spoofing prompt after authentication",
-      "permit-pty",
-      "SOFTWARE\\MIT\\Kerberos",
-      "Permitted client IP addresses"
+      "Permitted client IP addresses",
+      "SSHLogOmitPasswords",
+      "%sSource commit: %s"
     ],
     "simon": [
-      "Software\\SimonTatham\\PuTTY\\SshHostKeys",
-      "Software\\SimonTatham\\PuTTY\\Sessions",
-      "Software\\SimonTatham\\PuTTY\\SshHostCAs",
-      "Software\\SimonTatham\\PuTTY"
+      "Simon Tatham1",
+      "Simon Tatham0"
     ],
     "tatham": [
-      "Software\\SimonTatham\\PuTTY\\SshHostKeys",
-      "Software\\SimonTatham\\PuTTY\\Sessions",
-      "Software\\SimonTatham\\PuTTY\\SshHostCAs",
-      "Software\\SimonTatham\\PuTTY"
+      "Simon Tatham1",
+      "Simon Tatham0"
     ],
     "plink": [
       "Plink: command-line connection utility",
       "Usage: plink [options] [user@]host [command]",
-      "plink",
-      "Plink"
+      "plink: option \"%s\" requires an argument",
+      "plink: %s"
     ],
     "SSH": [
       "  -ssh -telnet -rlogin -raw -serial",
@@ -399,18 +393,16 @@
     ],
     "OpenSSH": [
       "opensshcert-ssh-dss",
-      "auth-agent@openssh.com",
-      "auth-agent-req@openssh.com",
-      "hmac-sha1-96-etm@openssh.com"
+      "zlib@openssh.com",
+      "ssh-dss-cert-v01@openssh.com",
+      "ssh-rsa-cert-v01@openssh.com"
     ],
-    "curl": [],
     "zlib": [
       "Started zlib (RFC1950) compression",
       "zlib@openssh.com",
       "Zlib decompression encountered invalid data",
       "zlib (RFC1950)"
     ],
-    "openssl": [],
     "Copyright": []
   },
   "debug_dirs": 0,

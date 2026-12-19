@@ -54,3 +54,11 @@ The report was revised after an evidence-integrity audit. The revised version se
 - Import presence indicates linkage, not that a code path is reachable at runtime.
 - Findings describe the outer layer only; dynamically loaded or generated code is not covered.
 - A compiled binary does not contain its original source code. Decompilers produce pseudocode; any reconstruction is new work based on observed behaviour.
+
+## Provenance
+
+- Target SHA-256: 21e01ccd80e3cc3024101dd1f9df56180cdf269868f6024373763845a1b2e086
+- Ghidra version: 12.2 (REA static-analysis provider, interactive session)
+- Analysis date: 2026-11-29; revised 2026-12-01 after evidence-integrity audit
+- Headless command line: not recorded for the original interactive REA session; PE structure, imports and entropy measured with the independent Python parser in tools/analyze_binary.py
+- Raw section table: deep-dive/evidence/01-craft-anything/pe-parse.json

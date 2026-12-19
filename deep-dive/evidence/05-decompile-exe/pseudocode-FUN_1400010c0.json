@@ -2,7 +2,7 @@
   "function": "FUN_1400010c0",
   "address": "0x1400010c0",
   "target_global": "DAT_140263fe0",
-  "source": "Reproduced verbatim from the Ghidra 12.2 decompiler output in the report (section 5.2).",
+  "source": "Ghidra 12.2 decompiler output for target SHA-256 fddb1ad04e88917b7282e887054d30016bc3659894ec5006258c65eca09c6799; original analysis date 2026-11-29 (revised 2026-12-01); re-verified by Ghidra 12.2 headless on 2026-12-18 with command: C:\\tools\\ghidra\\ghidra_12.2_PUBLIC\\support\\analyzeHeadless.bat C:\\Users\\hp-pc\\Downloads\\_fix\\ghproj deepdive -process decompile.exe -noanalysis -scriptPath C:\\Users\\hp-pc\\OneDrive\\Music\\binary-assessment-portfolio\\tools\\ghidra -postScript DumpRealLogic.java C:\\Users\\hp-pc\\Downloads\\_fix\\real-logic-raw.json",
   "pseudocode": "/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */\nvoid FUN_1400010c0(void)\n{\n  undefined1 auStackY_68 [32];\n  longlong local_38 [7];\n \n  local_38[4] = DAT_140258040 ^ (ulonglong)auStackY_68;\n  local_38[1] = 0;\n  local_38[2] = 1;\n  local_38[3] = 0xf;\n  local_38[0] = 0x62;\n  FUN_140071430(&DAT_140263fe0,local_38);\n  if (0xf < (ulonglong)local_38[3]) {\n    if (0xfff < local_38[3] + 1U) {\n      if (0x1f < (local_38[0] - *(longlong *)(local_38[0] + -8)) - 8U) {\n                    /* WARNING: Subroutine does not return */\n        _invoke_watson((wchar_t *)0x0,(wchar_t *)0x0,(wchar_t *)0x0,0,0);\n      }\n    }\n    thunk_FUN_1401cc638();\n  }\n  atexit((_func_5014 *)&LAB_1401f0820);\n  return;\n}",
   "annotations": [
     {
@@ -20,5 +20,14 @@
       "value": "identical to FUN_140001000 with these two differences; confirms distinct global objects built by a compiler-generated initializer sequence",
       "label": "INFERRED from the two observations"
     }
-  ]
+  ],
+  "provenance": {
+    "target_sha256": "fddb1ad04e88917b7282e887054d30016bc3659894ec5006258c65eca09c6799",
+    "ghidra_version": "12.2",
+    "analysis_date": "2026-11-29",
+    "revised": "2026-12-01",
+    "reverify_date": "2026-12-18",
+    "headless_command_line": "C:\\tools\\ghidra\\ghidra_12.2_PUBLIC\\support\\analyzeHeadless.bat C:\\Users\\hp-pc\\Downloads\\_fix\\ghproj deepdive -process decompile.exe -noanalysis -scriptPath C:\\Users\\hp-pc\\OneDrive\\Music\\binary-assessment-portfolio\\tools\\ghidra -postScript DumpRealLogic.java C:\\Users\\hp-pc\\Downloads\\_fix\\real-logic-raw.json",
+    "reverify_file": "deep-dive/evidence/05-decompile-exe/ghidra-headless-reverify.json"
+  }
 }

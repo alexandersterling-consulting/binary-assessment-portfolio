@@ -2,7 +2,7 @@
 
 ## Reverse Engineering & Binary Assessment Specialist
 
-I take apart Windows binaries and produce evidence-linked reports that answer one question: what is actually inside this software, and what can be done with it. Every finding is bound to a file hash and a code address so it can be independently verified rather than trusted.
+I take apart Windows binaries and produce evidence-linked reports that answer one question: what is actually inside this software, and what can be done with it. Every technical finding in a sample report is bound to a file hash; code-level findings also give a function address.
 
 ---
 
@@ -32,12 +32,26 @@ Marketing pages describe intent. Binaries describe implementation. This service 
 
 ---
 
-## Featured Case Studies
+<a id="pricing"></a>
 
-| Study | Sector | Focus |
+## Pricing & Engagement
+
+| Tier | Engagement | Fee | Contents | Turnaround |
+|---|---|---|---|---|
+| 1 | Binary Triage & Feasibility Brief | $99–$199 | Identity, packing/entropy, dependency map, feasibility verdict | 24–72h |
+| 2 | Legacy Binary Assessment | $299–$499 | Full static + scoped dynamic, evidence-linked report, rebuild-feasibility verdict | 3–5 days |
+| 3 | Deep Reconstruction Feasibility / Competitive Tech Intelligence | $600–$6,000 | Scoped decompilation, data-format recovery, due-diligence brief. Quoted after triage. | Quoted after triage |
+
+Triage is the entry point; higher tiers are quoted only after the triage verdict.
+
+---
+
+## Worked Engagement Scenarios
+
+| Scenario | Sector | Focus |
 |---|---|---|
-| [Case Study 01 - Legacy Recovery](case-studies/case-study-01-legacy-recovery.md) | Managed services | Dead vendor, locked database, no source code |
-| [Case Study 02 - Competitive Intelligence](case-studies/case-study-02-competitive-intel.md) | SaaS | Verifying a competitor's proprietary AI claim |
+| [Worked Engagement Scenario 01 - Legacy Recovery](case-studies/case-study-01-legacy-recovery.md) | Managed services | Dead vendor, locked database, no source code |
+| [Worked Engagement Scenario 02 - Competitive Intelligence](case-studies/case-study-02-competitive-intel.md) | SaaS | Verifying a competitor's proprietary AI claim |
 
 ---
 
@@ -69,14 +83,17 @@ Licence       MIT (Simon Tatham, Copyright 1997-2026)
 
 ### Deep-Dive Demonstrations
 
-Two further reports go beyond the format samples above and show the analysis pipeline at depth. Each ships with its own evidence bundle.
+Three further reports go beyond the format samples above and show the analysis pipeline at depth. Each ships with its own evidence bundle.
 
 | Report | Subject | Focus |
 |---|---|---|
-| [Annotated Static Analysis Demonstration - craft-anything-cli.exe](deep-dive/craft-anything-cli-reconnaissance-brief.pdf) | 38 MB Rust PE, 7 sections, 16 imported modules, 235 functions | Capability profiling by import group. The craft-anything demo proves Rust capability profiling by import group. |
+| [Annotated Static Analysis Demonstration - craft-anything-cli.exe](deep-dive/craft-anything-cli-reconnaissance-brief.pdf) | 38 MB Rust PE, 7 sections, 16 imported modules, 235 functions | Capability profiling by import group. The craft-anything demo is a PE header + import-table capability profile; no function-level Rust decompilation was performed. |
 | [Annotated Static Analysis Demonstration - decompile.exe](deep-dive/decompile-exe-annotated-static-analysis.pdf) | Ghidra 12.2 decompile.exe, 6,477 procedures, 2,773 strings | Three MSVC initializer functions with raw decompiler pseudocode. The decompile.exe demo proves real Ghidra decompilation and MSVC std::string layout identification. |
+| [Real Logic Analysis - loop, branch and struct access](deep-dive/real-logic-analysis.pdf) | Ghidra 12.2 decompile.exe, function FUN_140049bf0 at 0x140049bf0 (30 instructions) | Disassembly bytes and decompiled pseudocode side by side, with loop, conditional branch and pointer/struct access annotated OBSERVED/INFERRED, callers and callees, and the exact headless command line and SHA-256 for reproduction. |
 
-[Evidence bundle](deep-dive/evidence/) - manifests, PE parse, per-function pseudocode and analysis logs for both demonstrations.
+[Evidence bundle](deep-dive/evidence/) - manifests, PE parse, per-function pseudocode, the Ghidra headless re-verification output and analysis logs for all three demonstrations.
+
+The plink sample figures were independently reproduced by a separate parser implementation (no shared code) with zero diff - see tools/independent_repro_plink.py. Run tools/verify_evidence.py to re-derive hash, size, entropy, section and import counts from each target binary.
 
 ---
 
@@ -125,9 +142,11 @@ A compiled binary does not contain its original source code. Decompilation produ
 | Channel | Detail |
 |---|---|
 | Email | alexandersterling.consulting@proton.me |
-| Booking | DM me on LinkedIn |
+| Booking | [LinkedIn](https://www.linkedin.com/in/alexander-sterling-9606ba2ab) |
 | Response time | Within one business day |
 | Working hours | Asynchronous; written communication preferred |
+
+Email your file's SHA-256 and the one question you need answered — reply within one business day with a fixed-fee quote.
 
 ---
 
@@ -140,7 +159,7 @@ A compiled binary does not contain its original source code. Decompilation produ
 ## Repository Notes
 
 - samples/ - generated assessment reports, built from a real open-source binary by tools/generate_samples.py
-- case-studies/ - anonymised engagement narratives
+- case-studies/ - worked engagement scenarios (hypothetical, no client data)
 - methodology/ - the engagement process
 - tools/ - the analysis and reporting scripts used to produce the samples
 

@@ -1,0 +1,49 @@
+{
+  "report": "Real Logic Analysis - loop, branch and struct access",
+  "prepared_by": "Alexander Sterling",
+  "disclaimer": "Self-directed demonstration. No client data. Target is open-source / analyst-owned.",
+  "program_name": "decompile.exe",
+  "sha256": "fddb1ad04e88917b7282e887054d30016bc3659894ec5006258c65eca09c6799",
+  "image_base": "140000000",
+  "function_count": 6477,
+  "provenance": {
+    "target": "decompile.exe (Ghidra 12.2 distribution, Apache License 2.0)",
+    "target_sha256": "fddb1ad04e88917b7282e887054d30016bc3659894ec5006258c65eca09c6799",
+    "ghidra_version": "12.2",
+    "analysis_date": "2026-12-18",
+    "headless_command_line": "C:\\tools\\ghidra\\ghidra_12.2_PUBLIC\\support\\analyzeHeadless.bat C:\\Users\\hp-pc\\Downloads\\_fix\\ghproj deepdive -process decompile.exe -noanalysis -scriptPath C:\\Users\\hp-pc\\OneDrive\\Music\\binary-assessment-portfolio\\tools\\ghidra -postScript DumpRealLogic.java C:\\Users\\hp-pc\\Downloads\\_fix\\real-logic-raw.json",
+    "jdk": "25",
+    "script": "tools/ghidra/DumpRealLogic.java",
+    "download_url": "https://github.com/NationalSecurityAgency/ghidra/releases/tag/Ghidra_12.2_build",
+    "source_path_in_distribution": "Ghidra/Features/Decompiler/os/win_x86_64/decompile.exe"
+  },
+  "real_logic": {
+    "name": "FUN_140049bf0",
+    "entry": "140049bf0",
+    "instruction_count": 30,
+    "callers": [
+      "FUN_1401eae20",
+      "FUN_140049c60"
+    ],
+    "callees": [],
+    "disassembly": "140049bf0  48895c2408  MOV qword ptr [RSP + 0x8],RBX\n140049bf5  4889742410  MOV qword ptr [RSP + 0x10],RSI\n140049bfa  57  PUSH RDI\n140049bfb  4883ec20  SUB RSP,0x20\n140049bff  488b01  MOV RAX,qword ptr [RCX]\n140049c02  498bf8  MOV RDI,R8\n140049c05  488bf2  MOV RSI,RDX\n140049c08  488bd9  MOV RBX,RCX\n140049c0b  ff9020010000  CALL qword ptr [RAX + 0x120]\n140049c11  488b4708  MOV RAX,qword ptr [RDI + 0x8]\n140049c15  483907  CMP qword ptr [RDI],RAX\n140049c18  752d  JNZ 0x140049c47\n140049c1a  660f1f440000  NOP word ptr [RAX + RAX*0x1]\n140049c20  488b4318  MOV RAX,qword ptr [RBX + 0x18]\n140049c24  488bd8  MOV RBX,RAX\n140049c27  4885c0  TEST RAX,RAX\n140049c2a  741b  JZ 0x140049c47\n140049c2c  488b00  MOV RAX,qword ptr [RAX]\n140049c2f  4c8bc7  MOV R8,RDI\n140049c32  488bd6  MOV RDX,RSI\n140049c35  488bcb  MOV RCX,RBX\n140049c38  ff9020010000  CALL qword ptr [RAX + 0x120]\n140049c3e  488b4708  MOV RAX,qword ptr [RDI + 0x8]\n140049c42  483907  CMP qword ptr [RDI],RAX\n140049c45  74d9  JZ 0x140049c20\n140049c47  488b5c2430  MOV RBX,qword ptr [RSP + 0x30]\n140049c4c  488b742438  MOV RSI,qword ptr [RSP + 0x38]\n140049c51  4883c420  ADD RSP,0x20\n140049c55  5f  POP RDI\n140049c56  c3  RET\n",
+    "decompiled_c": "\r\nvoid FUN_140049bf0(longlong *param_1,undefined8 param_2,longlong *param_3)\r\n\r\n{\r\n  (**(code **)(*param_1 + 0x120))();\r\n  if (*param_3 == param_3[1]) {\r\n    do {\r\n      param_1 = (longlong *)param_1[3];\r\n      if (param_1 == (longlong *)0x0) {\r\n        return;\r\n      }\r\n      (**(code **)(*param_1 + 0x120))(param_1,param_2,param_3);\r\n    } while (*param_3 == param_3[1]);\r\n  }\r\n  return;\r\n}\r\n\r\n"
+  },
+  "initializers": [
+    {
+      "name": "FUN_140001000",
+      "entry": "140001000",
+      "decompiled_c": "\r\n/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */\r\n/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */\r\n\r\nvoid FUN_140001000(void)\r\n\r\n{\r\n  undefined1 auStackY_68 [32];\r\n  longlong local_38 [3];\r\n  ulonglong uStack_20;\r\n  ulonglong local_18;\r\n  \r\n  local_18 = DAT_140258040 ^ (ulonglong)auStackY_68;\r\n  local_38[1] = 0;\r\n  local_38[2] = _DAT_14021d130;\r\n  uStack_20 = _UNK_14021d138;\r\n  local_38[0] = 0x61;\r\n  FUN_140071430(&DAT_1402640a8,local_38);\r\n  if (0xf < uStack_20) {\r\n    if (0xfff < uStack_20 + 1) {\r\n      if (0x1f < (local_38[0] - *(longlong *)(local_38[0] + -8)) - 8U) {\r\n                    /* WARNING: Subroutine does not return */\r\n        _invoke_watson((wchar_t *)0x0,(wchar_t *)0x0,(wchar_t *)0x0,0,0);\r\n      }\r\n    }\r\n    thunk_FUN_1401cc638();\r\n  }\r\n  atexit((_func_5014 *)&LAB_1401f0810);\r\n  return;\r\n}\r\n\r\n"
+    },
+    {
+      "name": "FUN_1400010c0",
+      "entry": "1400010c0",
+      "decompiled_c": "\r\n/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */\r\n/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */\r\n\r\nvoid FUN_1400010c0(void)\r\n\r\n{\r\n  undefined1 auStackY_68 [32];\r\n  longlong local_38 [3];\r\n  ulonglong uStack_20;\r\n  ulonglong local_18;\r\n  \r\n  local_18 = DAT_140258040 ^ (ulonglong)auStackY_68;\r\n  local_38[1] = 0;\r\n  local_38[2] = _DAT_14021d130;\r\n  uStack_20 = _UNK_14021d138;\r\n  local_38[0] = 0x62;\r\n  FUN_140071430(&DAT_140263fe0,local_38);\r\n  if (0xf < uStack_20) {\r\n    if (0xfff < uStack_20 + 1) {\r\n      if (0x1f < (local_38[0] - *(longlong *)(local_38[0] + -8)) - 8U) {\r\n                    /* WARNING: Subroutine does not return */\r\n        _invoke_watson((wchar_t *)0x0,(wchar_t *)0x0,(wchar_t *)0x0,0,0);\r\n      }\r\n    }\r\n    thunk_FUN_1401cc638();\r\n  }\r\n  atexit((_func_5014 *)&LAB_1401f0820);\r\n  return;\r\n}\r\n\r\n"
+    },
+    {
+      "name": "FUN_140001180",
+      "entry": "140001180",
+      "decompiled_c": "\r\n/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */\r\n/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */\r\n\r\nvoid FUN_140001180(void)\r\n\r\n{\r\n  undefined1 auStackY_68 [32];\r\n  undefined8 local_38;\r\n  undefined8 uStack_30;\r\n  undefined8 local_28;\r\n  ulonglong uStack_20;\r\n  ulonglong local_18;\r\n  \r\n  local_18 = DAT_140258040 ^ (ulonglong)auStackY_68;\r\n  uStack_30 = 0;\r\n  local_28 = _DAT_14021d180;\r\n  uStack_20 = _UNK_14021d188;\r\n  local_38 = (ulonglong)CONCAT24(s_length_14020394c._4_2_,s_length_14020394c._0_4_);\r\n  FUN_140071430(&DAT_140263fb8,&local_38);\r\n  if (0xf < uStack_20) {\r\n    if (0xfff < uStack_20 + 1) {\r\n      if (0x1f < (local_38 - *(longlong *)(local_38 - 8)) - 8) {\r\n                    /* WARNING: Subroutine does not return */\r\n        _invoke_watson((wchar_t *)0x0,(wchar_t *)0x0,(wchar_t *)0x0,0,0);\r\n      }\r\n    }\r\n    thunk_FUN_1401cc638();\r\n  }\r\n  atexit((_func_5014 *)&LAB_1401f0830);\r\n  return;\r\n}\r\n\r\n"
+    }
+  ]
+}

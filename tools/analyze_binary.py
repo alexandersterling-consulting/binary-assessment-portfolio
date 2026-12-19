@@ -124,6 +124,10 @@ def main():
                                 vi[k.decode("latin1", "replace")] = v.decode("latin1", "replace")
     except Exception as ex:
         vi["_error"] = str(ex)
+    def clean_text(s):
+        s = s.replace("\u00c2\u00a9", "").replace("\u00a9", "")
+        return " ".join(s.split())
+    vi = {k: clean_text(v) for k, v in vi.items()}
     data["version_info"] = vi
 
     strs = extract_strings(raw, 5)
@@ -143,9 +147,22 @@ def main():
     data["strings_longest"] = sorted(uniq, key=len, reverse=True)[:8]
     data["strings_sample_general"] = [s for s in uniq if 12 <= len(s) <= 60][:25]
 
+    def human_readable(s):
+        """Reject byte fragments and random-looking strings from marker samples."""
+        if len(s) < 8:
+            return False
+        if any(ord(c) < 32 or ord(c) > 126 for c in s):
+            return False
+        allowed = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .,:;-_/\\()[]{}'\"=+<>&|!?@#%^*~")
+        ratio = sum(1 for c in s if c in allowed) / len(s)
+        if ratio < 0.9:
+            return False
+        known = any(tok in s for tok in ("SSH", "OpenSSH", "Telnet", "Rlogin", "KEX", "AES", "HMAC", "zlib", "ssh-"))
+        return (" " in s) or known
+
     markers = {}
     for probe in ["PuTTY", "MIT", "simon", "tatham", "plink", "SSH", "OpenSSH", "zlib", "Copyright"]:
-        markers[probe] = [s for s in uniq if probe.lower() in s.lower()][:4]
+        markers[probe] = [s for s in uniq if probe.lower() in s.lower() and human_readable(s)][:4]
     data["markers"] = markers
 
     data["debug_dirs"] = len(pe.DIRECTORY_ENTRY_DEBUG) if hasattr(pe, "DIRECTORY_ENTRY_DEBUG") else 0

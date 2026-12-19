@@ -343,7 +343,7 @@ def craft_content():
                "reconstructed implementation would be new work based on observed behaviour.", "small"))
 
     c.append(P("7. Recommended next steps", "h1"))
-    c.append(P("Pricing follows the standard engagement ladder; see root README Services.", "body"))
+    c.append(P("Pricing: see the README Pricing & Engagement section (triage from $99).", "body"))
 
     c.append(PageBreak())
     c.append(P("8. Method and limitations", "h1"))

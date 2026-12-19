@@ -109,5 +109,18 @@
     "Import presence indicates linkage, not that a code path is reachable at runtime.",
     "Findings describe the outer layer only; dynamically loaded or generated code is not covered.",
     "Decompiled or reconstructed output elsewhere in this kit is pseudocode/new work, never the author's original source."
-  ]
+  ],
+  "provenance": {
+    "target": "craft-anything-cli.exe",
+    "target_sha256": "21e01ccd80e3cc3024101dd1f9df56180cdf269868f6024373763845a1b2e086",
+    "ghidra_version": "12.2",
+    "analysis_date": "2026-11-29",
+    "revised": "2026-12-01",
+    "headless_command_line": "not recorded - the original analysis used the REA static-analysis provider (Ghidra 12.2) in an interactive session; PE structure, imports and entropy were measured with the independent Python parser in tools/analyze_binary.py",
+    "evidence_bundle": [
+      "deep-dive/evidence/01-craft-anything/manifest.json",
+      "deep-dive/evidence/01-craft-anything/pe-parse.json",
+      "deep-dive/evidence/01-craft-anything/analysis-log.md"
+    ]
+  }
 }

@@ -146,5 +146,16 @@
       "deep-dive/evidence/05-decompile-exe/pseudocode-FUN_140001180.json"
     ],
     "analysis_log": "deep-dive/evidence/05-decompile-exe/analysis-log.md"
+  },
+  "provenance": {
+    "target_sha256": "fddb1ad04e88917b7282e887054d30016bc3659894ec5006258c65eca09c6799",
+    "ghidra_version": "12.2",
+    "analysis_date": "2026-11-29",
+    "revised": "2026-12-01",
+    "reverify_date": "2026-12-18",
+    "headless_command_line": "C:\\tools\\ghidra\\ghidra_12.2_PUBLIC\\support\\analyzeHeadless.bat C:\\Users\\hp-pc\\Downloads\\_fix\\ghproj deepdive -process decompile.exe -noanalysis -scriptPath C:\\Users\\hp-pc\\OneDrive\\Music\\binary-assessment-portfolio\\tools\\ghidra -postScript DumpRealLogic.java C:\\Users\\hp-pc\\Downloads\\_fix\\real-logic-raw.json",
+    "download_url": "https://github.com/NationalSecurityAgency/ghidra/releases/tag/Ghidra_12.2_build",
+    "source_path_in_distribution": "Ghidra/Features/Decompiler/os/win_x86_64/decompile.exe",
+    "reverify_file": "deep-dive/evidence/05-decompile-exe/ghidra-headless-reverify.json"
   }
 }

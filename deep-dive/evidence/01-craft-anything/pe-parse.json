@@ -1,5 +1,5 @@
 {
-  "source": "PE section table excerpt reproduced in the report (page 4), originally from raw/pe-parse.json",
+  "source": "PE section table for target SHA-256 21e01ccd80e3cc3024101dd1f9df56180cdf269868f6024373763845a1b2e086; Ghidra 12.2 (REA provider) static analysis, analysis date 2026-11-29 (revised 2026-12-01). Original analysis was an interactive REA session; no headless command line was recorded. Section table produced by the independent Python PE parser in tools/analyze_binary.py.",
   "file_name": "craft-anything-cli.exe",
   "sha256": "21e01ccd80e3cc3024101dd1f9df56180cdf269868f6024373763845a1b2e086",
   "size_bytes": 39992704,
